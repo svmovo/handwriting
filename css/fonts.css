@@ -1,6 +1,6 @@
 /* Local webfonts — all SIL Open Font License 1.1 (see fonts/licenses/). */
-@font-face{font-family:"Caveat";src:url("../fonts/Caveat-var.ttf") format("truetype");font-weight:400 700;font-style:normal;font-display:block}
-@font-face{font-family:"Kalam";src:url("../fonts/Kalam-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:block}
+@font-face{font-family:"Caveat";src:url("../fonts/Caveat-var.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:block}
+@font-face{font-family:"Kalam";src:url("../fonts/Kalam-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:block}
 @font-face{font-family:"Patrick Hand";src:url("../fonts/PatrickHand-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:block}
 @font-face{font-family:"Indie Flower";src:url("../fonts/IndieFlower-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:block}
 @font-face{font-family:"Shadows Into Light Two";src:url("../fonts/ShadowsIntoLightTwo-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:block}
@@ -8,6 +8,6 @@
 @font-face{font-family:"Gloria Hallelujah";src:url("../fonts/GloriaHallelujah-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:block}
 @font-face{font-family:"Aref Ruqaa";src:url("../fonts/ArefRuqaa-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:block}
 @font-face{font-family:"Aref Ruqaa";src:url("../fonts/ArefRuqaa-Bold.ttf") format("truetype");font-weight:700;font-style:normal;font-display:block}
-@font-face{font-family:"Playpen Sans Arabic";src:url("../fonts/PlaypenSansArabic-var.ttf") format("truetype");font-weight:100 800;font-style:normal;font-display:block}
+@font-face{font-family:"Playpen Sans Arabic";src:url("../fonts/PlaypenSansArabic-var.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:block}
 /* separate family so the bold ruq'ah pen can sit in the same stack as a latin hand */
 @font-face{font-family:"Aref Ruqaa Bold";src:url("../fonts/ArefRuqaa-Bold.ttf") format("truetype");font-weight:400;font-style:normal;font-display:block}
