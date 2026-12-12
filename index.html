@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="حوّل النص المكتوب إلى خط يد على ورق، ونزّله صورة أو PDF. عربي وإنجليزي.">
+<title>خط اليد — حوّل نصك إلى خط يد</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%232b4a8b%22/%3E%3Ctext x=%2232%22 y=%2246%22 font-size=%2238%22 text-anchor=%22middle%22 fill=%22white%22%3E%E2%9C%8E%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">✎</span>
+    <div class="brand-text">
+      <h1 data-i18n="app.title">حوّل نصّك إلى خط يد</h1>
+      <p data-i18n="app.sub">اكتب أو الصق النص، اختار الخط والحبر والورق، ونزّل الصفحة صورة أو PDF.</p>
+    </div>
+  </div>
+  <div class="topbar-actions">
+    <button id="langBtn" class="btn ghost small" type="button">EN</button>
+    <button id="pdfBtn" class="btn primary" type="button" data-i18n="btn.pdf">تحميل PDF</button>
+    <button id="pngBtn" class="btn" type="button" data-i18n="btn.png">صورة PNG</button>
+    <button id="zipBtn" class="btn ghost" type="button" data-i18n="btn.zip">كل الصفحات</button>
+  </div>
+</header>
+
+<main class="layout">
+  <aside class="panel">
+
+    <section class="group">
+      <h2 data-i18n="g.text">النص</h2>
+      <label class="field">
+        <span data-i18n="f.title">عنوان (اختياري)</span>
+        <input id="title" type="text" autocomplete="off" dir="auto">
+      </label>
+      <label class="field">
+        <span data-i18n="f.body">النص</span>
+        <textarea id="text" rows="9" spellcheck="false" dir="auto"></textarea>
+      </label>
+      <div class="row">
+        <button class="btn tiny" id="sampleAr" type="button" data-i18n="btn.sampleAr">مثال عربي</button>
+        <button class="btn tiny" id="sampleEn" type="button" data-i18n="btn.sampleEn">English sample</button>
+        <button class="btn tiny ghost" id="clearBtn" type="button" data-i18n="btn.clear">مسح</button>
+      </div>
+      <div class="hint"><span id="charCount">0</span> <span data-i18n="hint.chars">حرف</span></div>
+    </section>
+
+    <section class="group">
+      <h2 data-i18n="g.hand">الخط</h2>
+      <div class="field">
+        <span data-i18n="f.arabicHand">الخط العربي</span>
+        <div class="chips" id="arabicHands"></div>
+      </div>
+      <div class="field">
+        <span data-i18n="f.latinHand">الخط الإنجليزي</span>
+        <div class="chips" id="latinHands"></div>
+      </div>
+      <label class="field range">
+        <span data-i18n="f.size">حجم الحرف</span>
+        <input id="fontSize" type="range" min="9" max="26" step="0.5">
+        <output id="fontSizeOut"></output>
+      </label>
+      <label class="field range">
+        <span data-i18n="f.lineHeight">تباعد السطور</span>
+        <input id="lineHeight" type="range" min="1.3" max="3" step="0.05">
+        <output id="lineHeightOut"></output>
+      </label>
+      <label class="field file">
+        <span data-i18n="f.ownFont">ارفع خط بخط إيدك (اختياري)</span>
+        <input id="fontFile" type="file" accept=".ttf,.otf,.woff,.woff2,font/ttf,font/otf,font/woff,font/woff2">
+      </label>
+      <div class="hint" id="fontHint" data-i18n="hint.font">الخط يفضل على جهازك، مفيش رفع لأي سيرفر.</div>
+    </section>
+
+    <section class="group">
+      <h2 data-i18n="g.ink">الحبر</h2>
+      <div class="field">
+        <span data-i18n="f.inkColor">لون القلم</span>
+        <div class="swatches" id="inkSwatches"></div>
+      </div>
+      <label class="field range">
+        <span data-i18n="f.inkFlow">تقليب الحبر</span>
+        <input id="inkFlow" type="range" min="0" max="1" step="0.05">
+        <output id="inkFlowOut"></output>
+      </label>
+    </section>
+
+    <section class="group">
+      <h2 data-i18n="g.paper">الورق</h2>
+      <div class="field">
+        <span data-i18n="f.paperType">نوع الورق</span>
+        <div class="chips" id="paperTypes"></div>
+      </div>
+      <div class="field">
+        <span data-i18n="f.paperTint">لون الورق</span>
+        <div class="swatches" id="tintSwatches"></div>
+      </div>
+      <label class="check"><input type="checkbox" id="marginLine"><span data-i18n="f.marginLine">خط الهامش</span></label>
+      <label class="check"><input type="checkbox" id="holes"><span data-i18n="f.holes">خروم الكراسة</span></label>
+      <label class="check"><input type="checkbox" id="pageNumbers"><span data-i18n="f.pageNumbers">أرقام الصفحات</span></label>
+    </section>
+
+    <section class="group">
+      <h2 data-i18n="g.layout">الصفحة</h2>
+      <label class="field">
+        <span data-i18n="f.pageSize">مقاس الورق</span>
+        <select id="pageSize">
+          <option value="a4">A4 — 210×297mm</option>
+          <option value="letter">Letter — 8.5×11in</option>
+          <option value="a5">A5 — 148×210mm</option>
+        </select>
+      </label>
+      <div class="field">
+        <span data-i18n="f.align">محاذاة النص</span>
+        <div class="chips" id="aligns"></div>
+      </div>
+      <label class="field range">
+        <span data-i18n="f.marginT">الهامش العلوي</span>
+        <input id="marginT" type="range" min="8" max="40" step="1">
+        <output id="marginTOut"></output>
+      </label>
+      <label class="field range">
+        <span data-i18n="f.marginB">الهامش السفلي</span>
+        <input id="marginB" type="range" min="8" max="40" step="1">
+        <output id="marginBOut"></output>
+      </label>
+      <label class="field range">
+        <span data-i18n="f.marginL">هامش البداية</span>
+        <input id="marginL" type="range" min="8" max="40" step="1">
+        <output id="marginLOut"></output>
+      </label>
+      <label class="field range">
+        <span data-i18n="f.marginR">هامش النهاية</span>
+        <input id="marginR" type="range" min="8" max="40" step="1">
+        <output id="marginROut"></output>
+      </label>
+    </section>
+
+    <section class="group">
+      <h2 data-i18n="g.realism">الطبيعة</h2>
+      <label class="field range">
+        <span data-i18n="f.slant">ميل الحروف</span>
+        <input id="slant" type="range" min="-6" max="10" step="0.5">
+        <output id="slantOut"></output>
+      </label>
+      <label class="field range">
+        <span data-i18n="f.jitter">عشوائية الحروف</span>
+        <input id="jitter" type="range" min="0" max="1" step="0.05">
+        <output id="jitterOut"></output>
+      </label>
+      <label class="field range">
+        <span data-i18n="f.wobble">تعرّج السطر</span>
+        <input id="wobble" type="range" min="0" max="1" step="0.05">
+        <output id="wobbleOut"></output>
+      </label>
+      <button class="btn tiny" id="shuffleBtn" type="button" data-i18n="btn.shuffle">شكل جديد لنفس النص</button>
+    </section>
+
+    <section class="group about">
+      <p class="hint" data-i18n="hint.arabic">العربي بيتكتب بخط الرقعة (Aref Ruqaa) وده نفس خط الإيد اليومي، والنص بيتظبط من اليمين للشمال لوحده. الإنجليزي والعربي ممكن يكونوا في نفس الصفحة.</p>
+      <p class="hint" data-i18n="hint.offline">الموقع شغال كله في المتصفح، مفيش سيرفر ولا حساب، ومفيش حاجة بتترفع.</p>
+      <p class="hint muted"><a href="licenses.html" data-i18n="link.licenses">تراخيص الخطوط</a></p>
+    </section>
+  </aside>
+
+  <section class="preview">
+    <div class="preview-bar">
+      <span id="pageInfo" class="pill">—</span>
+      <span class="spacer"></span>
+      <span id="statusMsg" class="status" role="status" aria-live="polite"></span>
+    </div>
+    <div class="pages" id="pages"></div>
+  </section>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="js/hands.js"></script>
+<script src="js/handwriting.js"></script>
+<script src="vendor/jszip.min.js"></script>
+<script src="vendor/jspdf.umd.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
